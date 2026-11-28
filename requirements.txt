@@ -12,4 +12,4 @@ scipy
 pandas
 plotly
 tabulate
-
+tenacity>=8.0.0

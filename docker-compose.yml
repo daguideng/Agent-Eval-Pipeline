@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   # ==========================================
-  # 1. Ollama 靶机服务 (运行被测大模型)
+  # 1. Ollama 靶机服务
   # ==========================================
   ollama:
     image: ollama/ollama:latest
@@ -12,10 +12,10 @@ services:
     volumes:
       - ./data/ollama_data:/root/.ollama
     environment:
-      - OLLAMA_KEEP_ALIVE=24h # 保持模型常驻内存，避免每次测试冷启动
+      - OLLAMA_KEEP_ALIVE=24h
 
   # ==========================================
-  # 2. Ollama 模型初始化 (自动拉取模型)
+  # 2. Ollama 模型初始化
   # ==========================================
   ollama-pull:
     image: ollama/ollama:latest
@@ -44,11 +44,11 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./old.sql:/docker-entrypoint-initdb.d/init.sql # 自动执行建表
+      - ./old.sql:/docker-entrypoint-initdb.d/init.sql
       - ./data/mysql_data:/var/lib/mysql
 
   # ==========================================
-  # 4. Web 可视化界面 (Streamlit)
+  # 4. Web 可视化界面
   # ==========================================
   eval-web:
     build: .
@@ -68,12 +68,24 @@ services:
     command: streamlit run web_app.py --server.port=8501 --server.address=0.0.0.0
 
   # ==========================================
-  # 5. 命令行测试运行器 (Runner)
+  # 5. 被测真实 Agent（占位，替换成你的镜像）
+  # ==========================================
+  sut-agent:
+    build: ./your-agent-repo
+    container_name: sut-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_NAME=qwen2.5:3b
+    depends_on:
+      - ollama
+
+  # ==========================================
+  # 6. 命令行测试运行器
   # ==========================================
   eval-runner:
     build: .
     container_name: eval-runner
-    # 👇 这里的环境变量会强制覆盖本地 .env，确保容器内网络互通
     environment:
       - DB_HOST=eval-db
       - DB_USER=appium
@@ -81,17 +93,26 @@ services:
       - DB_NAME=ai_evaluator
       - OLLAMA_URL=http://ollama:11434
       - TARGET_MODEL_NAME=qwen2.5:3b
-      # 如果你的 Langfuse 跑在宿主机上，用这个地址可以跨容器访问宿主机
       - LANGFUSE_HOST=http://host.docker.internal:3000
-    # 添加 extra_hosts 允许 Linux 识别 host.docker.internal
+      # 🔥 被测 Agent 接入
+      - EVAL_ENV=staging
+      - AGENT_BASE_URL=http://sut-agent:8000
+      - AGENT_PROTOCOL=openai
+      - AGENT_CHAT_PATH=/v1/chat/completions
+      - AGENT_HEALTH_PATH=/health
+      - AGENT_MODEL_NAME=qwen2.5:3b
+      - AGENT_AUTH_TYPE=bearer
+      - AGENT_API_KEY=${AGENT_API_KEY}
+      - AGENT_DRY_RUN=true
+      - AGENT_READ_TIMEOUT=120
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
+      - sut-agent
       - eval-db
       - ollama-pull
     command: tail -f /dev/null
 
-# 数据卷持久化
 volumes:
   ollama_data:
   mysql_data:

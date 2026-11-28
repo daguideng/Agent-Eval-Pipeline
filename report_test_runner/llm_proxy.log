@@ -1,0 +1,24 @@
+[llm-path-proxy] listening on http://127.0.0.1:1235 -> http://192.168.137.1:1234 (rewrite /chat/completions -> /v1/chat/completions)
+[llm-path-proxy] POST http://192.168.137.1:1234/chat/completions :: "POST http://192.168.137.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
+[llm-path-proxy] POST http://172.31.48.1:1234/chat/completions :: "POST http://172.31.48.1:1234/chat/completions HTTP/1.1" 200 -
